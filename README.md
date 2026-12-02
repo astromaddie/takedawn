@@ -1,10 +1,22 @@
 ## Steam Frame
 
-The experimental Frame VR build is on [`steam-frame-vr`](https://github.com/astromaddie/takedawn/tree/steam-frame-vr).
+The Frame VR build is on [`steam-frame-vr`](https://github.com/astromaddie/takedawn/tree/steam-frame-vr).
 It runs natively on Linux ARM64 with Vulkan and OpenXR, with stereo races, a
 floating HUD, cinema-screen menus and Frame controller bindings.
 
-Use the matching `steam-frame-vr` branch of this fork's
+### Install
+
+Download `TakedawnVR-v0.1.0-SteamFrame-install.zip` from the [latest release](https://github.com/astromaddie/takedawn/releases/latest). You need your own North America (NTSC-U) retail disc for the original Xbox, unpacked to a folder with `default.xbe` directly inside. No game files are in the zip. Unzip it and run this on the Frame (Desktop Mode terminal or SSH):
+
+```sh
+./install-takedawn.sh --disc "/path/to/Burnout 3 Takedown"
+```
+
+Or run `./install-takedawn.sh --frame steamos@frame.local --disc "/path/on/the/Frame"` from a computer that can SSH to the Frame. It adds Takedawn VR to your Steam library and restarts Steam once. The release notes have the rest.
+
+### Build from source
+
+The release is the easy way. To build it yourself, use the matching `steam-frame-vr` branch of this fork's
 [xboxrecomp toolkit](https://github.com/astromaddie/xboxrecomp/tree/steam-frame-vr),
 in a sibling folder named `xboxrecomp`. Clone both into the same parent directory:
 
@@ -18,7 +30,7 @@ The [Frame build and installation guide](https://github.com/astromaddie/takedawn
 covers the Docker toolchain, code generation, packaging and Steam setup.
 You need your own supported North American Xbox disc data. No game files are included.
 
-This is a fork of [xenophobentx/takedawn](https://github.com/xenophobentx/takedawn), which is where the recompilation of the game comes from. The downloads further down are the upstream's desktop and Android builds, not Frame builds. You build the Frame version yourself with the guide above. The VR build has known gaps, listed in the guide: cars outside the game's own view haven't been checked, new head poses are drawn at the game's 60 frames a second, and draws that sample their own target have no stereo replay yet. The code is under the MIT license, see [LICENSE](LICENSE).
+This is a fork of [xenophobentx/takedawn](https://github.com/xenophobentx/takedawn), which is where the recompilation of the game comes from. The Download section further down is the upstream's, for its desktop and Android builds, not Frame builds. The Frame build is the release above, or you can build it with the guide above. The VR build has known gaps, listed in the guide: cars outside the game's own view haven't been checked, new head poses are drawn at the game's 60 frames a second, and draws that sample their own target have no stereo replay yet. The code is under the MIT license, see [LICENSE](LICENSE).
 
 The upstream flat-screen README for `main` follows.
 
