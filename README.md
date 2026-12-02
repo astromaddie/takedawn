@@ -16,7 +16,9 @@ cd takedawn
 
 The [Frame build and installation guide](https://github.com/astromaddie/takedawn/blob/steam-frame-vr/docs/steam-frame.md)
 covers the Docker toolchain, code generation, packaging and Steam setup.
-You need your own supported North American Xbox disc data.
+You need your own supported North American Xbox disc data. No game files are included.
+
+This is a fork of [xenophobentx/takedawn](https://github.com/xenophobentx/takedawn), which is where the recompilation of the game comes from. The downloads further down are the upstream's desktop and Android builds, not Frame builds. You build the Frame version yourself with the guide above. The VR build has known gaps, listed in the guide: cars outside the game's own view haven't been checked, new head poses are drawn at the game's 60 frames a second, and draws that sample their own target have no stereo replay yet. The code is under the MIT license, see [LICENSE](LICENSE).
 
 The upstream flat-screen README for `main` follows.
 
